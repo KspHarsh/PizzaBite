@@ -1,0 +1,514 @@
+/* ── Navbar Styles ── */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--navbar-height);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-light);
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    box-shadow: var(--shadow);
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex-shrink: 1;
+}
+
+.navbar-logo .logo-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+}
+
+.navbar-links a {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    position: relative;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+    color: var(--primary);
+}
+
+/* Download App accent link */
+.navbar-links .navbar-download-link {
+    color: var(--killarney-800) !important;
+    font-weight: 600;
+    background: #cee4d0;
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-full);
+    border: 1px solid #a8cdac;
+    transition: var(--transition);
+}
+
+.navbar-links .navbar-download-link:hover,
+.navbar-links .navbar-download-link.active {
+    background: var(--primary);
+    color: #fff !important;
+    border-color: var(--primary);
+}
+
+.navbar-links .navbar-download-link.active::after {
+    display: none;
+}
+
+.navbar-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 1px;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.cart-btn {
+    position: relative;
+    background: var(--bg-secondary);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.logo-icon {
+    height: 100%;
+    max-height: 50px;
+    width: auto;
+}
+
+.cart-btn:hover {
+    background: var(--primary-lighter);
+    color: var(--primary);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    bottom: auto;
+    background: var(--killarney-950);
+    backdrop-filter: blur(16px);
+    flex-direction: column;
+    padding: var(--space-md) 0;
+    width: 280px;
+    border-bottom-left-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    z-index: 999;
+    animation: fadeIn 0.2s ease;
+}
+
+.mobile-menu.open {
+    display: flex;
+}
+
+.mobile-menu a,
+.mobile-menu button {
+    font-size: 1.15rem;
+    font-weight: 500;
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--killarney-900) !important;
+    color: var(--killarney-200);
+    background: none;
+    text-align: left;
+    width: 100%;
+    font-family: var(--font-secondary);
+}
+
+.mobile-menu a:hover,
+.mobile-menu button:hover {
+    color: #fff;
+    padding-left: 8px;
+    border-bottom-color: var(--primary) !important;
+}
+
+.user-menu {
+    position: relative;
+}
+
+.user-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    background: var(--bg-secondary);
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: var(--transition);
+}
+
+.user-menu-btn:hover {
+    background: var(--primary-lighter);
+}
+
+.user-menu-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    min-width: 180px;
+    padding: var(--space-sm) 0;
+    z-index: 100;
+    animation: fadeInUp 0.2s ease;
+}
+
+.user-menu-dropdown a,
+.user-menu-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0.6rem var(--space-lg);
+    font-size: 0.9rem;
+    color: var(--text);
+    width: 100%;
+    background: none;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.user-menu-dropdown a:hover,
+.user-menu-dropdown button:hover {
+    background: var(--bg-secondary);
+    color: var(--primary);
+}
+
+/* ── Footer Styles ── */
+.footer {
+    background: var(--killarney-950);
+    color: var(--killarney-200);
+    padding: var(--space-3xl) 0 var(--space-lg);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+}
+
+.footer-brand h3 {
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: var(--space-md);
+}
+
+.footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--killarney-300);
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: var(--space-md);
+}
+
+.footer-col a {
+    display: block;
+    padding: 0.3rem 0;
+    font-size: 0.9rem;
+    color: var(--killarney-300);
+    transition: var(--transition);
+}
+
+.footer-col a:hover {
+    color: var(--killarney-100);
+    padding-left: 4px;
+}
+
+.footer-social {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.footer-social a {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: var(--killarney-900);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--killarney-300);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.footer-social a:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--killarney-900);
+    padding-top: var(--space-lg);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--killarney-400);
+}
+
+/* ── Admin Sidebar ── */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    padding-top: var(--navbar-height);
+}
+
+.admin-sidebar {
+    width: 260px;
+    background: var(--killarney-950);
+    color: var(--killarney-200);
+    padding: var(--space-xl) 0;
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 50;
+    transition: var(--transition-slow);
+}
+
+.admin-sidebar-header {
+    padding: 0 var(--space-lg) var(--space-lg);
+    border-bottom: 1px solid var(--killarney-900);
+    margin-bottom: var(--space-md);
+}
+
+.admin-sidebar-header h3 {
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.admin-sidebar-header p {
+    font-size: 0.8rem;
+    color: var(--killarney-400);
+}
+
+.admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: 0.75rem var(--space-lg);
+    color: var(--killarney-300);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    width: 100%;
+    background: none;
+}
+
+.admin-nav-item:hover {
+    background: var(--killarney-900);
+    color: #fff;
+}
+
+.admin-nav-item.active {
+    background: rgba(85, 146, 93, 0.15);
+    color: var(--killarney-400);
+    border-left-color: var(--primary-light);
+}
+
+.admin-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: var(--space-xl);
+    background: var(--bg-secondary);
+    min-height: calc(100vh - var(--navbar-height));
+}
+
+/* ── Responsive Layout ── */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar-links {
+        display: none;
+    }
+
+    .navbar-logo {
+        font-size: 1.1rem;
+        gap: 0.35rem;
+    }
+
+    .navbar-logo .logo-icon {
+        max-height: 36px;
+    }
+
+    .navbar-inner {
+        padding: 0 var(--space-md);
+    }
+
+    .navbar-actions {
+        gap: var(--space-sm);
+    }
+
+    .user-menu-btn {
+        display: none;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
+
+    .admin-sidebar {
+        transform: translateX(-100%);
+        width: 240px;
+    }
+
+    .admin-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .admin-content {
+        margin-left: 0;
+        padding-bottom: 80px;
+        /* Space for FAB */
+    }
+}
+
+/* ── Mobile Admin Toggle (FAB) ── */
+.admin-mobile-toggle {
+    display: none;
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    /* Above navbar (1000) and sidebar (50) to be always clickable */
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.3s ease;
+}
+
+.admin-mobile-toggle:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.admin-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    top: var(--navbar-height);
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 40;
+    /* Below sidebar (50) */
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-mobile-toggle {
+        display: flex;
+        /* Show only on mobile */
+    }
+
+    .admin-sidebar-overlay {
+        display: block;
+        /* Show only on mobile when needed logic is handled by React conditional rendering but this style prep allows it */
+    }
+}

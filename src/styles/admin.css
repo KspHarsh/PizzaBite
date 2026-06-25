@@ -1,0 +1,437 @@
+/* ── Admin Dashboard Styles ── */
+.admin-page {
+    padding-bottom: var(--space-2xl);
+}
+
+.admin-page h1 {
+    font-size: 1.6rem;
+    color: var(--primary-dark);
+    margin-bottom: var(--space-xl);
+}
+
+/* Stats Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+}
+
+.stat-card {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.stat-icon.green {
+    background: var(--primary-lighter);
+    color: var(--primary);
+}
+
+.stat-icon.amber {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.stat-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.stat-icon.red {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.stat-info h3 {
+    font-size: 1.6rem;
+    line-height: 1;
+    margin-bottom: var(--space-xs);
+}
+
+.stat-info p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Admin Table */
+.admin-table-wrapper {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.admin-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-lg);
+    border-bottom: 1px solid var(--border-light);
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.admin-table-header h2 {
+    font-size: 1.1rem;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    text-align: left;
+    padding: 0.75rem var(--space-lg);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.admin-table td {
+    padding: 0.75rem var(--space-lg);
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+}
+
+.admin-table tr:hover td {
+    background: var(--bg-secondary);
+}
+
+.admin-table .item-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.admin-table .item-img {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    object-fit: cover;
+    background: var(--killarney-100);
+}
+
+.admin-table .actions-cell {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.admin-table .actions-cell button {
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: var(--transition);
+    background: var(--bg-secondary);
+    color: var(--text);
+}
+
+.admin-table .actions-cell button:hover {
+    background: var(--primary-lighter);
+    color: var(--primary);
+}
+
+.admin-table .actions-cell button.delete-btn:hover {
+    background: #fee2e2;
+    color: var(--error);
+}
+
+/* Status Select */
+.status-select {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    background: var(--bg);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.status-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(66, 119, 73, 0.15);
+}
+
+/* Admin Modal */
+.admin-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: var(--space-lg);
+    animation: fadeIn 0.2s ease;
+}
+
+.admin-modal {
+    background: var(--bg);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: fadeInUp 0.3s ease;
+}
+
+.admin-modal h2 {
+    font-size: 1.2rem;
+    margin-bottom: var(--space-xl);
+    color: var(--primary-dark);
+}
+
+.admin-modal-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: flex-end;
+    margin-top: var(--space-xl);
+}
+
+/* Image Upload */
+.image-upload {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-xl);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-secondary);
+}
+
+.image-upload:hover {
+    border-color: var(--primary);
+    background: var(--primary-lighter);
+}
+
+.image-upload input {
+    display: none;
+}
+
+.image-preview {
+    margin-top: var(--space-md);
+    position: relative;
+}
+
+.image-preview img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+/* Report Cards */
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-lg);
+}
+
+.report-card {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.report-card h3 {
+    font-size: 1rem;
+    margin-bottom: var(--space-lg);
+    color: var(--primary-dark);
+}
+
+.report-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-sm) 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.report-row:last-child {
+    border-bottom: none;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Report Mini Stats */
+.report-stat-mini {
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+    text-align: center;
+}
+
+.report-stat-value {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.report-stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+    .admin-table {
+        font-size: 0.8rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 0.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ── Order Detail Modal ── */
+.clickable-row:hover td {
+    background: var(--primary-lighter) !important;
+    cursor: pointer;
+}
+
+.order-detail-section {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.order-detail-section:last-of-type {
+    border-bottom: none;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.detail-icon {
+    color: var(--primary);
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 1px;
+}
+
+.detail-value {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Ordered Items List */
+.order-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.order-item-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg-light);
+    border-radius: var(--radius);
+}
+
+.order-item-img {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.order-item-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--killarney-100);
+    font-size: 1.2rem;
+}
+
+.order-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.order-item-name {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.order-item-qty {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.order-item-price {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-detail-modal {
+        padding: var(--space-lg) !important;
+    }
+}
